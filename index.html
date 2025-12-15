@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sense HAT Dashboard</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        pre { background:#222; color:#0f0; padding:10px; }
+    </style>
+</head>
+<body>
+    <h1>Live Sensor Dashboard</h1>
+    <p>Status updates from Raspberry Pi Sense HAT</p>
+
+    <pre id="data">Waiting for data...</pre>
+
+    <script>
+        var socket = io();
+        socket.on("update", function (msg) {
+            document.getElementById("data").textContent =
+                JSON.stringify(msg, null, 2);
+        });
+    </script>
+</body>
+</html>
